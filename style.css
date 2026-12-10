@@ -1,0 +1,16 @@
+body { font-family: system-ui, sans-serif; background: #f3f5f8; }
+.kotak { max-width: 320px; margin: 80px auto; padding: 24px; background: #fff; border: 1px solid #ddd; border-radius: 8px; }
+label { display: block; margin-bottom: 12px; }
+input { display: block; width: 100%; box-sizing: border-box; padding: 8px; margin-top: 4px; }
+button { width: 100%; padding: 10px; background: #2563eb; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+.salah { color: #c0392b; }
+.lebar { max-width: 960px; margin: 24px auto; padding: 24px; background: #fff; border: 1px solid #ddd; border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; }
+.cari { display: flex; gap: 8px; margin-bottom: 16px; }
+.cari input, .cari select { width: auto; margin: 0; padding: 8px; }
+.cari button { width: auto; padding: 8px 16px; }
+select { padding: 8px; margin-top: 4px; }
+.kotak select { display: block; width: 100%; }
+.aksi { display: inline; }
+.aksi button.hapus { width: auto; padding: 4px 10px; background: #c0392b; }
