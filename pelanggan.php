@@ -25,9 +25,11 @@ $pesan = $_SESSION['pesan'] ?? '';
 unset($_SESSION['pesan']);
 $cari = trim($_GET['cari'] ?? '');
 $hal  = max(1, (int)($_GET['hal'] ?? 1));
-$q = $db->prepare('SELECT * FROM pelanggan WHERE nama LIKE ?
+// no_hp tersimpan terenkripsi, dibuka dengan kunci dari environment variable
+$q = $db->prepare('SELECT *, CAST(AES_DECRYPT(no_hp, UNHEX(SHA2(?, 256))) AS CHAR) AS hp
+                   FROM pelanggan WHERE nama LIKE ?
                    ORDER BY id_pelanggan DESC LIMIT 21 OFFSET ' . (($hal - 1) * 20));
-$q->execute(["%$cari%"]);
+$q->execute([env_tubes('TUBES_KEY'), "%$cari%"]);
 $data = $q->fetchAll();
 $adaLagi = count($data) > 20;
 $data = array_slice($data, 0, 20);
@@ -47,7 +49,7 @@ function link_hal($n) { return '?' . h(http_build_query(['hal' => $n] + $_GET));
     <button>Cari</button>
   </form>
   <table>
-    <tr><th>ID</th><th>Nama</th><th>Kota</th><th>Tanggal lahir</th><th>Email</th><th>Aksi</th></tr>
+    <tr><th>ID</th><th>Nama</th><th>Kota</th><th>Tanggal lahir</th><th>Email</th><th>No HP</th><th>Aksi</th></tr>
     <?php foreach ($data as $r): ?>
     <tr>
       <td><?= h($r['id_pelanggan']) ?></td>
@@ -55,6 +57,7 @@ function link_hal($n) { return '?' . h(http_build_query(['hal' => $n] + $_GET));
       <td><?= h($r['kota']) ?></td>
       <td><?= h($r['tgl_lahir']) ?></td>
       <td><?= h($r['email']) ?></td>
+      <td><?= h($r['hp']) ?></td>
       <td>
         <a href="pelanggan_form.php?id=<?= h($r['id_pelanggan']) ?>">Ubah</a>
         <form method="post" class="aksi" onsubmit="return confirm('Hapus pelanggan ini?')">
@@ -63,7 +66,7 @@ function link_hal($n) { return '?' . h(http_build_query(['hal' => $n] + $_GET));
       </td>
     </tr>
     <?php endforeach ?>
-    <?php if (!$data): ?><tr><td colspan="6">Tidak ada data</td></tr><?php endif ?>
+    <?php if (!$data): ?><tr><td colspan="7">Tidak ada data</td></tr><?php endif ?>
   </table>
   <p>
     <?php if ($hal > 1): ?><a href="<?= link_hal($hal - 1) ?>">&laquo; Sebelumnya</a><?php endif ?>

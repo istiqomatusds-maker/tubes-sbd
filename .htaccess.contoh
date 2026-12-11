@@ -1,0 +1,8 @@
+SetEnv TUBES_DB_USER app_toko
+SetEnv TUBES_DB_PASS ganti_dengan_password
+SetEnv TUBES_KEY ganti_dengan_kunci_acak
+
+# file skrip dan data tidak boleh diunduh lewat browser
+<FilesMatch "\.(bat|sql|jtl|jmx|csv|log|contoh)$">
+    Require all denied
+</FilesMatch>
