@@ -45,3 +45,5 @@ Opsional: `database/keamanan_rbac.sql` membuat view, role, dan user untuk uji ha
 - Checkout (stok, pesanan, dan log audit dalam satu transaksi)
 - Kelola produk dan pelanggan (admin dan operator)
 - Laporan penjualan per bulan dan 10 produk terlaris (admin dan operator)
+
+## Link video
