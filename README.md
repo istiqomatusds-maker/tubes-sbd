@@ -47,3 +47,4 @@ Opsional: `database/keamanan_rbac.sql` membuat view, role, dan user untuk uji ha
 - Laporan penjualan per bulan dan 10 produk terlaris (admin dan operator)
 
 ## Link video
+https://drive.google.com/drive/folders/1WW_S923OzYnI_koA2F1wasLZWjqHuCfa
